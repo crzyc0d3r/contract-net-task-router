@@ -18,20 +18,7 @@ With `--fail`, the second round awards the work to the generalist. The old speci
 
 A manager advertises a summary, required capability, bid fields and expiry. Each idle provider ranks compatible work by processing cost, deadline and job ID. The manager prefers the bid requesting the fewest additional inputs, breaking ties by arrival order. Providers and managers therefore make different decisions.
 
-```mermaid
-flowchart TD
-    A[Announce work] --> B[Providers rank jobs]
-    B --> C[Validate bids]
-    C --> D{Available at deadline?}
-    D -->|Yes| E[Award one and reject others]
-    E --> F{Report}
-    F -->|Progress| F
-    F -->|Complete| G[Record result]
-    F -->|Failure| H{Rounds left?}
-    D -->|No| H
-    H -->|Yes| A
-    H -->|No| I[Exhausted]
-```
+![Providers bid for announced work. Failed or unawarded jobs can enter another round.](docs/architecture.svg)
 
 At simultaneous deadlines the smallest job ID closes first. Its winner becomes unavailable for competing awards. The bid window excludes the deadline itself. Reports must match the current job, round and winner. A retry opens a fresh bid window. The caller explicitly solicits providers again and advances time.
 
